@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — Rooftop Solar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/results.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="sun">☀</span> Rooftop Solar</a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/about">About</a>
+        <a class="nav-cta" href="/calculator">New Calculation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="results-hero">
+    <div class="wrap">
+      <span class="eyebrow">Results Dashboard</span>
+      <h1>Your Solar System Design</h1>
+      <p class="sub" id="hero-sub"></p>
+      <div class="headline-cards">
+        <div class="headline-card">
+          <div class="big" id="hc-kw">—</div>
+          <div class="lbl">Recommended PV Size<br><small id="hc-kw-sub"></small></div>
+        </div>
+        <div class="headline-card">
+          <div class="big" id="hc-roof">—</div>
+          <div class="lbl">Required Roof Area<br><small id="hc-roof-sub"></small></div>
+        </div>
+        <div class="headline-card">
+          <div class="big" id="hc-pr">—</div>
+          <div class="lbl">Performance Ratio<br><small id="hc-pr-sub"></small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap dash" id="dash">
+
+    <section class="panel generation-feature">
+      <h2>Annual Energy Generation</h2>
+      <div class="kwh" id="annual-kwh">—</div>
+      <p class="muted" style="margin-top:6px"><span id="roof-badge" class="badge good"></span></p>
+    </section>
+
+    <section class="panel">
+      <h2>Savings &amp; Payback</h2>
+      <p class="sub">Year-1 values at your current tariff; payback against total installed cost.</p>
+      <div class="metric-grid">
+        <div class="metric"><div class="v good" id="m-savings">—</div><div class="l">Annual savings</div></div>
+        <div class="metric"><div class="v" id="m-payback">—</div><div class="l">Simple payback</div></div>
+        <div class="metric"><div class="v" id="m-capex">—</div><div class="l">Initial investment</div></div>
+        <div class="metric"><div class="v" id="m-net">—</div><div class="l">Net annual benefit</div></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Monthly Generation</h2>
+        <p class="sub">Seasonal profile for your location.</p>
+        <div class="chart-box"><canvas id="chart-gen"></canvas></div>
+      </section>
+      <section class="panel">
+        <h2>Monthly Savings</h2>
+        <p class="sub">Generation valued at your tariff.</p>
+        <div class="chart-box"><canvas id="chart-save"></canvas></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>System Design</h2>
+      <p class="sub">Required vs. actual capacity, inverter and roof fit.</p>
+      <div class="table-wrap" id="system-table"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Loss Breakdown</h2>
+        <p class="sub">Where the performance ratio comes from.</p>
+        <div class="loss-bars" id="loss-bars"></div>
+      </section>
+      <section class="panel">
+        <h2>Financial Analysis</h2>
+        <p class="sub">25-year model · 8% discount rate · 0.5%/yr degradation · 3%/yr tariff escalation.</p>
+        <div class="metric-grid two">
+          <div class="metric"><div class="v good" id="m-npv">—</div><div class="l">NPV (25 yr)</div></div>
+          <div class="metric"><div class="v" id="m-irr">—</div><div class="l">IRR</div></div>
+          <div class="metric"><div class="v" id="m-lcoe">—</div><div class="l">LCOE</div></div>
+          <div class="metric"><div class="v" id="m-dpayback">—</div><div class="l">Discounted payback</div></div>
+        </div>
+        <div class="metric-grid two" style="margin-top:14px">
+          <div class="metric"><div class="v" id="m-maint">—</div><div class="l">Annual maintenance</div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>25-Year Cash Flow</h2>
+      <p class="sub">Cumulative position after the initial investment.</p>
+      <div class="chart-box tall"><canvas id="chart-cash"></canvas></div>
+      <br>
+      <div class="table-wrap" id="cashflow-table"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Environmental Impact</h2>
+        <p class="sub">Grid emission factor: 0.62 kg CO₂/kWh.</p>
+        <div class="metric-grid two">
+          <div class="metric"><div class="v good" id="m-co2">—</div><div class="l">Annual CO₂ reduction</div></div>
+          <div class="metric"><div class="v good" id="m-co2-life">—</div><div class="l">25-year CO₂ reduction</div></div>
+        </div>
+        <br>
+        <div class="chart-box"><canvas id="chart-co2"></canvas></div>
+      </section>
+      <section class="panel">
+        <h2>Engineering Recommendations</h2>
+        <p class="sub">Generated from your specific design.</p>
+        <ul class="rec-list" id="recommendations"></ul>
+      </section>
+    </div>
+
+    <section class="panel" style="text-align:center">
+      <h2>Engineering Report</h2>
+      <p class="sub">A 12-section PDF design report — suitable for project documentation.</p>
+      <div class="dash-actions">
+        <button class="btn btn-dark" id="btn-report">Generate Engineering Report (PDF)</button>
+        <a class="btn btn-ghost" href="/calculator">Adjust Inputs</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/results.js"></script>
+</body>
+</html>

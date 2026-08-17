@@ -1,0 +1,18 @@
+manufacturer,model,capacity_kw,efficiency
+Growatt,MIN 3000TL-X,3.0,0.975
+Growatt,MIN 5000TL-X,5.0,0.976
+Growatt,MIN 6000TL-X,6.0,0.976
+Sungrow,SG5.0RS,5.0,0.978
+Sungrow,SG8.0RS,8.0,0.978
+Huawei,SUN2000-5KTL-L1,5.0,0.979
+Huawei,SUN2000-10KTL-M1,10.0,0.980
+GoodWe,GW5000-DNS-30,5.0,0.976
+GoodWe,GW10K-DT,10.0,0.977
+Solis,S6-GR1P3K,3.0,0.973
+Solis,S6-GR1P6K,6.0,0.974
+Generic,String Inverter 1.5kW,1.5,0.960
+Generic,String Inverter 2kW,2.0,0.962
+Generic,String Inverter 4kW,4.0,0.968
+Generic,String Inverter 12kW,12.0,0.975
+Generic,String Inverter 15kW,15.0,0.975
+Generic,String Inverter 20kW,20.0,0.976

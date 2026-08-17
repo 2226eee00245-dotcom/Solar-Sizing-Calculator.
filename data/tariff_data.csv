@@ -1,0 +1,10 @@
+category,minimum_unit,maximum_unit,rate_bdt
+Residential (lifeline),1,50,5.00
+Residential,51,200,7.00
+Residential,201,300,9.50
+Residential,301,400,11.50
+Residential,401,600,14.00
+Residential,601,99999,16.50
+Commercial,1,99999,13.50
+Industrial (low voltage),1,99999,10.50
+Agricultural,1,99999,6.80

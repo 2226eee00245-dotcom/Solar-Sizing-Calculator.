@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Methodology — Rooftop Solar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .doc { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
+    .doc h2 { color: var(--navy-deep); margin: 34px 0 10px; font-size: 1.35rem; }
+    .doc p, .doc li { color: var(--ink); font-size: .97rem; }
+    .doc ul { padding-left: 22px; }
+    .doc li { margin: 6px 0; }
+    .eq { background: var(--sky); border-left: 4px solid var(--amber); border-radius: 8px; padding: 16px 20px; font-family: Georgia, serif; font-style: italic; margin: 14px 0; text-align: center; font-size: 1.1rem; }
+    table.data { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 14px 0; }
+    table.data th { text-align: left; color: var(--navy); padding: 9px 12px; border-bottom: 2px solid var(--line); }
+    table.data td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="sun">☀</span> Rooftop Solar</a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/about">About</a>
+        <a class="nav-cta" href="/calculator">Start Calculation</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-head">
+    <div class="wrap">
+      <h1>About &amp; Methodology</h1>
+      <p>Every number this tool produces traces back to an equation and a documented assumption.</p>
+    </div>
+  </div>
+
+  <main class="doc">
+    <h2>PV sizing</h2>
+    <p>The required array size follows from the energy balance:</p>
+    <div class="eq">P<sub>PV</sub> = E<sub>monthly</sub> / (30 × PSH × PR)</div>
+    <p>where E<sub>monthly</sub> is monthly consumption (kWh), PSH the local peak sun hours, and PR the performance ratio. The installed system is then an integer number of panels:</p>
+    <div class="eq">N = ⌈P<sub>PV</sub> × 1000 / P<sub>panel</sub>⌉ &nbsp;&nbsp;→&nbsp;&nbsp; P<sub>actual</sub> = N × P<sub>panel</sub></div>
+    <p>Required and actual capacity are always reported separately.</p>
+
+    <h2>Loss model (performance ratio)</h2>
+    <p>PR is not a guess — it is built from individual components:</p>
+    <div class="eq">PR = ∏ (1 − loss<sub>i</sub>)</div>
+    <table class="data">
+      <tr><th>Component</th><th>Default</th><th>Basis</th></tr>
+      <tr><td>Temperature</td><td>3%</td><td>Cell temperature above STC at local climate</td></tr>
+      <tr><td>Shading</td><td>5%</td><td>Typical urban rooftop obstructions</td></tr>
+      <tr><td>Dust / soiling</td><td>3%</td><td>Between cleaning cycles</td></tr>
+      <tr><td>Inverter</td><td>3%</td><td>97% weighted efficiency</td></tr>
+      <tr><td>DC + AC cabling</td><td>1% + 1%</td><td>Voltage drop within design limits</td></tr>
+      <tr><td>Mismatch</td><td>2%</td><td>Module binning and string effects</td></tr>
+      <tr><td>Availability</td><td>1%</td><td>Downtime and outages</td></tr>
+    </table>
+    <p>Default combined PR ≈ <b>0.82</b>. All components are user-adjustable.</p>
+
+    <h2>Inverter sizing</h2>
+    <p>The array is oversized against the inverter AC rating by a target DC/AC ratio of 1.10; the selected unit is the smallest standard market rating that satisfies it. This improves inverter utilisation with negligible clipping loss at local irradiance levels.</p>
+
+    <h2>Battery sizing (optional)</h2>
+    <div class="eq">C<sub>Wh</sub> = (E<sub>daily</sub> × backup hours / 24 × 1000) / (DoD × η)</div>
+    <p>Defaults: 48 V bus, 80% depth of discharge, 95% battery efficiency.</p>
+
+    <h2>Financial model</h2>
+    <ul>
+      <li>CAPEX: ৳90,000 per kWp installed (+ ৳35,000/kWh for batteries)</li>
+      <li>O&amp;M: 1% of CAPEX per year</li>
+      <li>Module degradation: 0.5% per year</li>
+      <li>Tariff escalation: 3% per year</li>
+      <li>Discount rate: 8%; project life: 25 years</li>
+    </ul>
+    <p>Savings are capped at your own consumption — no export revenue is assumed. NPV discounts the 25-year net cash flow; IRR solves NPV(r) = 0 by bisection; LCOE divides discounted lifetime costs by discounted lifetime energy.</p>
+
+    <h2>Environmental impact</h2>
+    <p>CO₂ savings use a grid emission factor of <b>0.62 kg CO₂/kWh</b>, representative of Bangladesh's gas-dominated generation mix. Update this constant as official factors are revised.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Tilt, azimuth and near-shading geometry are simplified into the shading loss input.</li>
+      <li>Monthly profile is a fixed Bangladesh seasonal average, not site-measured data.</li>
+      <li>Costs are indicative EPC averages — obtain real quotes.</li>
+      <li>Structural roof assessment is out of scope; consult a structural engineer.</li>
+    </ul>
+
+    <h2>Technology</h2>
+    <p>HTML5 · CSS3 · vanilla JavaScript · Chart.js → Flask REST API → Python calculation engine → SQLite database → ReportLab PDF generation. Calculation modules are unit-tested (pytest).</p>
+
+    <br>
+    <a class="btn btn-primary" href="/calculator">Try the Calculator →</a>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
